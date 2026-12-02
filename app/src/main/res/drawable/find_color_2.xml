@@ -12,106 +12,122 @@
 
     <!-- Clouds -->
     <path
-        android:fillColor="@color/white"
-        android:pathData="M143,95 A72,42 0 1,1 287,95 A72,42 0 1,1 143,95 Z"
+        android:fillColor="#DCE6F5"
+        android:pathData="M178,100 A66,34 0 1,1 310,100 A66,34 0 1,1 178,100 Z"
         android:strokeColor="@color/game_i3_text"
         android:strokeWidth="5" />
     <path
-        android:fillColor="@color/white"
-        android:pathData="M485,88 A55,28 0 1,1 595,88 A55,28 0 1,1 485,88 Z"
+        android:fillColor="#DCE6F5"
+        android:pathData="M505,80 A52,26 0 1,1 609,80 A52,26 0 1,1 505,80 Z"
         android:strokeColor="@color/game_i3_text"
         android:strokeWidth="5" />
 
     <!-- Sun -->
     <path
         android:fillColor="@color/color_yellow"
-        android:pathData="M827,108 A58,58 0 1,1 943,108 A58,58 0 1,1 827,108 Z"
+        android:pathData="M824,105 A56,56 0 1,1 936,105 A56,56 0 1,1 824,105 Z"
         android:strokeColor="@color/game_i3_text"
         android:strokeWidth="5" />
 
-    <!-- House walls -->
-    <path
-        android:fillColor="@color/white"
-        android:pathData="M148,262 H362 V470 H148 Z"
-        android:strokeColor="@color/game_i3_text"
-        android:strokeLineJoin="round"
-        android:strokeWidth="6" />
-
-    <!-- House roof -->
-    <path
-        android:fillColor="@color/color_red"
-        android:pathData="M100,262 L255,140 L410,262 Z"
-        android:strokeColor="@color/game_i3_text"
-        android:strokeLineJoin="round"
-        android:strokeWidth="6" />
-
-    <!-- Window -->
+    <!-- Sea -->
     <path
         android:fillColor="@color/color_blue"
-        android:pathData="M178,300 H238 V360 H178 Z"
-        android:strokeColor="@color/game_i3_text"
-        android:strokeLineJoin="round"
-        android:strokeWidth="5" />
+        android:pathData="M0,418 C140,392 300,442 470,420 C650,398 780,448 1000,412 V574 C1000,596 982,614 960,614 H40 C18,614 0,596 0,574 Z" />
 
-    <!-- Door -->
+    <!-- Waves -->
     <path
-        android:fillColor="@color/color_orange"
-        android:pathData="M250,368 H330 V470 H250 Z"
-        android:strokeColor="@color/game_i3_text"
-        android:strokeLineJoin="round"
-        android:strokeWidth="5" />
-
-    <!-- Tree trunk -->
+        android:pathData="M120,470 C160,458 200,458 240,470"
+        android:strokeColor="@color/white"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
     <path
-        android:fillColor="@color/color_orange"
-        android:pathData="M672,335 H718 V470 H672 Z"
-        android:strokeColor="@color/game_i3_text"
-        android:strokeWidth="5" />
-
-    <!-- Tree canopy -->
-    <path
-        android:fillColor="@color/color_green"
-        android:pathData="M599,245 A96,96 0 1,1 791,245 A96,96 0 1,1 599,245 Z"
-        android:strokeColor="@color/game_i3_text"
+        android:pathData="M600,480 C640,468 680,468 720,480"
+        android:strokeColor="@color/white"
+        android:strokeLineCap="round"
         android:strokeWidth="6" />
 
-    <!-- Grass -->
+    <!-- Island -->
+    <path
+        android:fillColor="@color/color_orange"
+        android:pathData="M700,528 C710,470 770,436 845,438 C920,440 975,478 975,528 C940,520 890,512 840,514 C790,516 740,520 700,528 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5" />
+
+    <!-- Palm tree -->
+    <path
+        android:pathData="M845,445 C840,400 848,370 860,340"
+        android:strokeColor="@color/game_i3_brown"
+        android:strokeLineCap="round"
+        android:strokeWidth="14" />
     <path
         android:fillColor="@color/color_green"
-        android:pathData="M0,455 C180,430 320,418 470,436 C620,454 780,414 1000,432 V574 C1000,596 982,614 960,614 H40 C18,614 0,596 0,574 Z" />
-
-    <!-- Flowers -->
-    <path
-        android:pathData="M512,471 V520"
+        android:pathData="M858,338 C820,300 770,296 730,312 C770,332 812,348 858,338 Z"
         android:strokeColor="@color/game_i3_text"
-        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
         android:strokeWidth="5" />
     <path
-        android:pathData="M590,489 V534"
+        android:fillColor="@color/color_green"
+        android:pathData="M858,338 C852,292 878,258 918,248 C906,288 888,318 858,338 Z"
         android:strokeColor="@color/game_i3_text"
-        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
         android:strokeWidth="5" />
     <path
-        android:pathData="M840,466 V514"
+        android:fillColor="@color/color_green"
+        android:pathData="M858,338 C880,352 918,356 940,382 C906,390 876,372 858,338 Z"
         android:strokeColor="@color/game_i3_text"
-        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
         android:strokeWidth="5" />
 
+    <!-- Boat -->
+    <path
+        android:pathData="M470,205 V412"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
     <path
         android:fillColor="@color/color_purple"
-        android:pathData="M491,450 A21,21 0 1,1 533,450 A21,21 0 1,1 491,450 Z"
+        android:pathData="M452,250 L452,412 L330,412 Z"
         android:strokeColor="@color/game_i3_text"
-        android:strokeWidth="4" />
+        android:strokeLineJoin="round"
+        android:strokeWidth="5" />
     <path
-        android:fillColor="@color/color_blue"
-        android:pathData="M569,468 A21,21 0 1,1 611,468 A21,21 0 1,1 569,468 Z"
+        android:fillColor="@color/color_orange"
+        android:pathData="M488,222 L488,412 L628,412 Z"
         android:strokeColor="@color/game_i3_text"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6" />
+    <path
+        android:fillColor="@color/color_yellow"
+        android:pathData="M470,205 L515,218 L470,231 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineJoin="round"
         android:strokeWidth="4" />
     <path
         android:fillColor="@color/color_red"
-        android:pathData="M819,445 A21,21 0 1,1 861,445 A21,21 0 1,1 819,445 Z"
+        android:pathData="M280,412 H650 L596,486 H336 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6" />
+
+    <!-- Beach ball -->
+    <path
+        android:fillColor="@color/color_red"
+        android:pathData="M854,493 A26,26 0 1,1 906,493 A26,26 0 1,1 854,493 Z"
         android:strokeColor="@color/game_i3_text"
         android:strokeWidth="4" />
+    <path
+        android:pathData="M854,493 H906"
+        android:strokeColor="@color/color_yellow"
+        android:strokeLineCap="round"
+        android:strokeWidth="8" />
+
+    <!-- Birds -->
+    <path
+        android:pathData="M115,185 C125,175 138,175 148,185 M148,185 C158,175 171,175 181,185"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="5" />
 
     <!-- Scene outline -->
     <path

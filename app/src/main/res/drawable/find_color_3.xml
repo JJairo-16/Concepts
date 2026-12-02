@@ -12,104 +12,293 @@
 
     <!-- Clouds -->
     <path
-        android:fillColor="@color/white"
-        android:pathData="M143,95 A72,42 0 1,1 287,95 A72,42 0 1,1 143,95 Z"
+        android:fillColor="#DCE6F5"
+        android:pathData="M264,84 A66,34 0 1,1 396,84 A66,34 0 1,1 264,84 Z"
         android:strokeColor="@color/game_i3_text"
         android:strokeWidth="5" />
     <path
-        android:fillColor="@color/white"
-        android:pathData="M485,88 A55,28 0 1,1 595,88 A55,28 0 1,1 485,88 Z"
+        android:fillColor="#DCE6F5"
+        android:pathData="M556,110 A50,26 0 1,1 656,110 A50,26 0 1,1 556,110 Z"
         android:strokeColor="@color/game_i3_text"
         android:strokeWidth="5" />
 
     <!-- Sun -->
     <path
         android:fillColor="@color/color_yellow"
-        android:pathData="M827,108 A58,58 0 1,1 943,108 A58,58 0 1,1 827,108 Z"
+        android:pathData="M80,110 A55,55 0 1,1 190,110 A55,55 0 1,1 80,110 Z"
         android:strokeColor="@color/game_i3_text"
         android:strokeWidth="5" />
-
-    <!-- House walls -->
-    <path
-        android:fillColor="@color/white"
-        android:pathData="M148,262 H362 V470 H148 Z"
-        android:strokeColor="@color/game_i3_text"
-        android:strokeLineJoin="round"
-        android:strokeWidth="6" />
-
-    <!-- House roof -->
-    <path
-        android:fillColor="@color/color_red"
-        android:pathData="M100,262 L255,140 L410,262 Z"
-        android:strokeColor="@color/game_i3_text"
-        android:strokeLineJoin="round"
-        android:strokeWidth="6" />
-
-    <!-- Window -->
-    <path
-        android:fillColor="@color/color_blue"
-        android:pathData="M178,300 H238 V360 H178 Z"
-        android:strokeColor="@color/game_i3_text"
-        android:strokeLineJoin="round"
-        android:strokeWidth="5" />
-
-    <!-- Door -->
-    <path
-        android:fillColor="@color/color_orange"
-        android:pathData="M250,368 H330 V470 H250 Z"
-        android:strokeColor="@color/game_i3_text"
-        android:strokeLineJoin="round"
-        android:strokeWidth="5" />
-
-    <!-- Tree trunk -->
-    <path
-        android:fillColor="@color/color_orange"
-        android:pathData="M672,335 H718 V470 H672 Z"
-        android:strokeColor="@color/game_i3_text"
-        android:strokeWidth="5" />
-
-    <!-- Tree canopy -->
-    <path
-        android:fillColor="@color/color_green"
-        android:pathData="M599,245 A96,96 0 1,1 791,245 A96,96 0 1,1 599,245 Z"
-        android:strokeColor="@color/game_i3_text"
-        android:strokeWidth="6" />
 
     <!-- Grass -->
     <path
         android:fillColor="@color/color_green"
-        android:pathData="M0,455 C180,430 320,418 470,436 C620,454 780,414 1000,432 V574 C1000,596 982,614 960,614 H40 C18,614 0,596 0,574 Z" />
+        android:pathData="M0,452 C150,428 300,448 460,436 C640,422 800,446 1000,424 V574 C1000,596 982,614 960,614 H40 C18,614 0,596 0,574 Z" />
+
+    <!-- Track sleepers -->
+    <path
+        android:pathData="M90,514 V550"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M175,514 V550"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M260,514 V550"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M345,514 V550"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M430,514 V550"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M515,514 V550"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M600,514 V550"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M685,514 V550"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M770,514 V550"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M855,514 V550"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M940,514 V550"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+
+    <!-- Rails -->
+    <path
+        android:pathData="M0,522 H1000"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeWidth="5" />
+    <path
+        android:pathData="M0,546 H1000"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeWidth="5" />
+
+    <!-- Tree -->
+    <path
+        android:pathData="M900,452 V398"
+        android:strokeColor="@color/game_i3_brown"
+        android:strokeLineCap="round"
+        android:strokeWidth="14" />
+    <path
+        android:fillColor="@color/color_green"
+        android:pathData="M826,352 A74,74 0 1,1 974,352 A74,74 0 1,1 826,352 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeWidth="6" />
+
+    <!-- Engine cowcatcher -->
+    <path
+        android:fillColor="@color/color_orange"
+        android:pathData="M90,468 L22,512 H90 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5" />
+
+    <!-- Engine boiler -->
+    <path
+        android:fillColor="@color/color_red"
+        android:pathData="M108,388 H300 C312,388 318,394 318,406 V470 C318,482 312,488 300,488 H108 C96,488 90,482 90,470 V406 C90,394 96,388 108,388 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6" />
+
+    <!-- Engine cab -->
+    <path
+        android:fillColor="@color/color_red"
+        android:pathData="M318,344 H416 C428,344 434,350 434,362 V482 C434,494 428,500 416,500 H318 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6" />
+
+    <!-- Engine window -->
+    <path
+        android:fillColor="@color/color_blue"
+        android:pathData="M342,374 H396 C404,374 408,378 408,386 V414 C408,422 404,426 396,426 H342 C334,426 330,422 330,414 V386 C330,378 334,374 342,374 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5" />
+
+    <!-- Chimney -->
+    <path
+        android:fillColor="@color/game_i3_text"
+        android:pathData="M134,330 H192 V348 H184 V380 H142 V348 H134 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5" />
+
+    <!-- Smoke -->
+    <path
+        android:fillColor="#E3E7EE"
+        android:pathData="M140,296 A28,28 0 1,1 196,296 A28,28 0 1,1 140,296 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeWidth="5" />
+    <path
+        android:fillColor="#E3E7EE"
+        android:pathData="M196,254 A22,22 0 1,1 240,254 A22,22 0 1,1 196,254 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeWidth="5" />
+    <path
+        android:fillColor="#E3E7EE"
+        android:pathData="M242,226 A16,16 0 1,1 274,226 A16,16 0 1,1 242,226 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeWidth="5" />
+
+    <!-- Engine wheels -->
+    <path
+        android:fillColor="@color/game_i3_text"
+        android:pathData="M134,492 A40,40 0 1,1 214,492 A40,40 0 1,1 134,492 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeWidth="7" />
+    <path
+        android:fillColor="#D9DDE4"
+        android:pathData="M162,492 A12,12 0 1,1 186,492 A12,12 0 1,1 162,492 Z" />
+    <path
+        android:fillColor="@color/game_i3_text"
+        android:pathData="M230,492 A40,40 0 1,1 310,492 A40,40 0 1,1 230,492 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeWidth="7" />
+    <path
+        android:fillColor="#D9DDE4"
+        android:pathData="M258,492 A12,12 0 1,1 282,492 A12,12 0 1,1 258,492 Z" />
+
+    <!-- Coupling to first wagon -->
+    <path
+        android:pathData="M434,466 H474"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="8" />
+
+    <!-- First wagon -->
+    <path
+        android:fillColor="@color/color_orange"
+        android:pathData="M492,404 H622 C634,404 640,410 640,422 V470 C640,482 634,488 622,488 H492 C480,488 474,482 474,470 V422 C474,410 480,404 492,404 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6" />
+
+    <!-- First wagon window -->
+    <path
+        android:fillColor="@color/color_blue"
+        android:pathData="M516,424 H598 C606,424 610,428 610,436 V452 C610,460 606,464 598,464 H516 C508,464 504,460 504,452 V436 C504,428 508,424 516,424 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5" />
+
+    <!-- First wagon wheels -->
+    <path
+        android:fillColor="@color/game_i3_text"
+        android:pathData="M484,492 A30,30 0 1,1 544,492 A30,30 0 1,1 484,492 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeWidth="7" />
+    <path
+        android:fillColor="#D9DDE4"
+        android:pathData="M502,492 A12,12 0 1,1 526,492 A12,12 0 1,1 502,492 Z" />
+    <path
+        android:fillColor="@color/game_i3_text"
+        android:pathData="M570,492 A30,30 0 1,1 630,492 A30,30 0 1,1 570,492 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeWidth="7" />
+    <path
+        android:fillColor="#D9DDE4"
+        android:pathData="M588,492 A12,12 0 1,1 612,492 A12,12 0 1,1 588,492 Z" />
+
+    <!-- Coupling to second wagon -->
+    <path
+        android:pathData="M640,466 H656"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="8" />
+
+    <!-- Second wagon -->
+    <path
+        android:fillColor="@color/color_purple"
+        android:pathData="M674,404 H804 C816,404 822,410 822,422 V470 C822,482 816,488 804,488 H674 C662,488 656,482 656,470 V422 C656,410 662,404 674,404 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6" />
+
+    <!-- Second wagon window -->
+    <path
+        android:fillColor="@color/color_blue"
+        android:pathData="M698,424 H780 C788,424 792,428 792,436 V452 C792,460 788,464 780,464 H698 C690,464 686,460 686,452 V436 C686,428 690,424 698,424 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5" />
+
+    <!-- Second wagon wheels -->
+    <path
+        android:fillColor="@color/game_i3_text"
+        android:pathData="M666,492 A30,30 0 1,1 726,492 A30,30 0 1,1 666,492 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeWidth="7" />
+    <path
+        android:fillColor="#D9DDE4"
+        android:pathData="M684,492 A12,12 0 1,1 708,492 A12,12 0 1,1 684,492 Z" />
+    <path
+        android:fillColor="@color/game_i3_text"
+        android:pathData="M752,492 A30,30 0 1,1 812,492 A30,30 0 1,1 752,492 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeWidth="7" />
+    <path
+        android:fillColor="#D9DDE4"
+        android:pathData="M770,492 A12,12 0 1,1 794,492 A12,12 0 1,1 770,492 Z" />
 
     <!-- Flowers -->
     <path
-        android:pathData="M512,471 V520"
+        android:pathData="M120,614 V590"
         android:strokeColor="@color/game_i3_text"
         android:strokeLineCap="round"
         android:strokeWidth="5" />
-    <path
-        android:pathData="M590,489 V534"
-        android:strokeColor="@color/game_i3_text"
-        android:strokeLineCap="round"
-        android:strokeWidth="5" />
-    <path
-        android:pathData="M840,466 V514"
-        android:strokeColor="@color/game_i3_text"
-        android:strokeLineCap="round"
-        android:strokeWidth="5" />
-
     <path
         android:fillColor="@color/color_purple"
-        android:pathData="M491,450 A21,21 0 1,1 533,450 A21,21 0 1,1 491,450 Z"
+        android:pathData="M100,572 A20,20 0 1,1 140,572 A20,20 0 1,1 100,572 Z"
         android:strokeColor="@color/game_i3_text"
         android:strokeWidth="4" />
     <path
-        android:fillColor="@color/color_blue"
-        android:pathData="M569,468 A21,21 0 1,1 611,468 A21,21 0 1,1 569,468 Z"
+        android:pathData="M210,614 V598"
         android:strokeColor="@color/game_i3_text"
-        android:strokeWidth="4" />
+        android:strokeLineCap="round"
+        android:strokeWidth="5" />
     <path
         android:fillColor="@color/color_red"
-        android:pathData="M819,445 A21,21 0 1,1 861,445 A21,21 0 1,1 819,445 Z"
+        android:pathData="M194,584 A16,16 0 1,1 226,584 A16,16 0 1,1 194,584 Z"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeWidth="4" />
+    <path
+        android:pathData="M300,614 V596"
+        android:strokeColor="@color/game_i3_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="5" />
+    <path
+        android:fillColor="@color/color_blue"
+        android:pathData="M284,580 A16,16 0 1,1 316,580 A16,16 0 1,1 284,580 Z"
         android:strokeColor="@color/game_i3_text"
         android:strokeWidth="4" />
 

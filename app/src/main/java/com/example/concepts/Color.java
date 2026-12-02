@@ -4,13 +4,12 @@ import android.view.View;
 
 /** Defines the six game colors and their image and sound resources. Use the exact image ID for the standard color row. */
 public enum Color {
-    // todo: change sound
-    RED(R.id.iv_color_red, R.raw.transition),
-    ORANGE(R.id.iv_color_orange, R.raw.ok),
-    YELLOW(R.id.iv_color_yellow, R.raw.meh),
-    GREEN(R.id.iv_color_green, R.raw.transition),
-    BLUE(R.id.iv_color_blue, R.raw.transition),
-    PURPLE(R.id.iv_color_purple, R.raw.transition);
+    RED(R.id.iv_color_red, R.raw.red),
+    ORANGE(R.id.iv_color_orange, R.raw.orange),
+    YELLOW(R.id.iv_color_yellow, R.raw.yellow),
+    GREEN(R.id.iv_color_green, R.raw.green),
+    BLUE(R.id.iv_color_blue, R.raw.blue),
+    PURPLE(R.id.iv_color_purple, R.raw.purple);
 
     private final int viewId;
     private final int soundId;
