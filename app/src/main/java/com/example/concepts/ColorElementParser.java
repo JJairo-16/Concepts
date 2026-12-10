@@ -1,99 +1,35 @@
 package com.example.concepts;
 
-import android.content.res.Resources;
-import android.view.View;
-import android.widget.ImageView;
+import android.util.SparseArray;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import androidx.annotation.ColorRes;
+import androidx.annotation.Nullable;
 
-/** Resolves colors from underscore-delimited image resource names and caches results by resource ID. Use from the UI thread. */
-public final class ColorElementParser {
+/** Maps scene fill resources to the colors a player can select. */
+final class ColorElementParser {
+    private static final SparseArray<Color> SCENE_COLORS = new SparseArray<>(6);
+
+    static {
+        SCENE_COLORS.put(R.color.color_red, Color.RED);
+        SCENE_COLORS.put(R.color.color_orange, Color.ORANGE);
+        SCENE_COLORS.put(R.color.color_yellow, Color.YELLOW);
+        SCENE_COLORS.put(R.color.color_green, Color.GREEN);
+        SCENE_COLORS.put(R.color.color_blue, Color.BLUE);
+        SCENE_COLORS.put(R.color.color_purple, Color.PURPLE);
+    }
+
     /** Prevents construction of this utility class. */
     private ColorElementParser() {
     }
 
-    private static final Map<Integer, Color> CACHE = new HashMap<>();
-    private static final Set<Integer> NULL_CACHE = new HashSet<>();
-
     /**
-     * Returns the first color named in the image's resource ID.
-     * For example, the resource entry name {@code iv_chip_red} maps to {@link Color#RED}.
+     * Returns the playable color assigned to a scene fill resource.
      *
-     * @param view image whose ID identifies the color
-     * @return matching color, or {@code null} if the ID has no recognizable color
+     * @param fillId resource ID from a vector path's fill color
+     * @return the assigned color, or {@code null} for a non-playable fill
      */
-    public static Color parse(ImageView view) {
-        return parse(view.getResources(), view.getId());
-    }
-
-    /**
-     * Resolves a color from the name of a resource, such as a scene path's fill.
-     *
-     * @param resources resources used to resolve the ID
-     * @param id resource ID to parse
-     * @return first matching color, or {@code null}
-     */
-    static Color parse(Resources resources, int id) {
-        if (id == View.NO_ID) {
-            return null;
-        }
-
-        Color cachedColor = CACHE.get(id);
-        if (cachedColor != null || NULL_CACHE.contains(id)) {
-            return cachedColor;
-        }
-
-        return resolveAndCache(resources, id);
-    }
-
-    /**
-     * Resolves a resource name and caches either its color or a negative result. Unresolvable IDs are skipped.
-     *
-     * @param resources resources used to look up the ID
-     * @param id image resource ID
-     * @return parsed color, or {@code null} if the name is unavailable or contains no color
-     */
-    private static Color resolveAndCache(Resources resources, int id) {
-        String resourceName;
-        try {
-            resourceName = resources.getResourceEntryName(id);
-        } catch (Resources.NotFoundException exception) {
-            return null;
-        }
-
-        Color color = findColorInName(resourceName);
-        if (color == null) {
-            NULL_CACHE.add(id);
-        } else {
-            CACHE.put(id, color);
-        }
-        return color;
-    }
-
-    /**
-     * Matches complete underscore-delimited segments in left-to-right order, ignoring case.
-     *
-     * @param resourceName resource entry name
-     * @return first matching color, or {@code null} if no segment matches
-     */
-    private static Color findColorInName(String resourceName) {
-        Color[] colors = Color.values();
-        for (String segment : resourceName.split("_")) {
-            for (Color color : colors) {
-                if (color.name().equalsIgnoreCase(segment)) {
-                    return color;
-                }
-            }
-        }
-        return null;
-    }
-
-    /** Clears the cached colors and the IDs already checked without a match. */
-    public static void clearCache() {
-        CACHE.clear();
-        NULL_CACHE.clear();
+    @Nullable
+    static Color fromSceneFill(@ColorRes int fillId) {
+        return SCENE_COLORS.get(fillId);
     }
 }

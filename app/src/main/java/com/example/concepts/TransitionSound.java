@@ -32,6 +32,7 @@ final class TransitionSound {
         return activity.registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
+                    // An explicit RETURN reports success. System Back leaves the default canceled result.
                     if (result.getResultCode() != Activity.RESULT_OK) return;
                     sound.play(R.raw.transition);
                 });
@@ -51,6 +52,7 @@ final class TransitionSound {
             activity.finish();
         });
 
+        // Play the opening cue on first creation only, so restoring the screen does not replay it.
         if (savedInstanceState == null) {
             new SoundPlayer(activity).play(R.raw.transition);
         }

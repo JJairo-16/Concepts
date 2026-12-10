@@ -37,7 +37,7 @@ public class FindTheColourActivity extends AppCompatActivity implements View.OnC
     private Region viewport;
 
     /**
-     * Clears the parser cache, picks a scene, and wires the speaker and scene input.
+     * Picks a scene and wires the speaker and scene input.
      *
      * @param savedInstanceState state saved by Android, or {@code null} on first creation
      */
@@ -46,7 +46,6 @@ public class FindTheColourActivity extends AppCompatActivity implements View.OnC
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_find_the_colour);
         TransitionSound.bindMenu(this, savedInstanceState);
-        ColorElementParser.clearCache();
 
         initializeScene();
         bindSpeaker();
@@ -109,7 +108,7 @@ public class FindTheColourActivity extends AppCompatActivity implements View.OnC
         String pathData = xml.getAttributeValue(ANDROID_NAMESPACE, "pathData");
         Region region = new Region();
         region.setPath(PathParser.createPathFromPathData(pathData), viewport);
-        areas.add(new SceneArea(region, ColorElementParser.parse(getResources(), fillId)));
+        areas.add(new SceneArea(region, ColorElementParser.fromSceneFill(fillId)));
     }
 
     /** Maps the clicked point to the vector viewport and checks the selected color. */
@@ -117,6 +116,7 @@ public class FindTheColourActivity extends AppCompatActivity implements View.OnC
         if (!shuffler.hasMoreColorsToOrder() || !scene.getImageMatrix().invert(inverseImageMatrix)) {
             return;
         }
+        // Remove view padding before reversing the image transform to get drawable coordinates.
         touchPoint[0] = viewX - scene.getPaddingLeft();
         touchPoint[1] = viewY - scene.getPaddingTop();
         inverseImageMatrix.mapPoints(touchPoint);
@@ -124,6 +124,7 @@ public class FindTheColourActivity extends AppCompatActivity implements View.OnC
         Rect bounds = scene.getDrawable().getBounds();
         if (touchPoint[0] >= bounds.left && touchPoint[0] < bounds.right
                 && touchPoint[1] >= bounds.top && touchPoint[1] < bounds.bottom) {
+            // Scale the drawable coordinates into the vector viewport used by the hit regions.
             Rect viewportBounds = viewport.getBounds();
             int x = (int) ((touchPoint[0] - bounds.left) * viewportBounds.width() / bounds.width());
             int y = (int) ((touchPoint[1] - bounds.top) * viewportBounds.height() / bounds.height());
@@ -133,6 +134,7 @@ public class FindTheColourActivity extends AppCompatActivity implements View.OnC
 
     /** Returns the color of the topmost filled path at the selected point. */
     private Color colorAt(int x, int y) {
+        // Walk the paths in reverse drawing order so the topmost fill masks anything beneath it.
         for (int index = areas.size() - 1; index >= 0; index--) {
             SceneArea area = areas.get(index);
             if (area.region.contains(x, y)) {

@@ -7,7 +7,7 @@ import android.view.View;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.appcompat.app.AppCompatActivity;
 
-/** Opens Colours and Shapes from the I5 menu. {@link TransitionSound} handles return navigation and sounds. */
+/** Opens Find the Colour and Colours and Shapes from the I5 menu. {@link TransitionSound} handles return navigation and sounds. */
 public class MenuI5Activity extends AppCompatActivity implements View.OnClickListener {
 
     private final ActivityResultLauncher<Intent> gameLauncher =
@@ -29,7 +29,7 @@ public class MenuI5Activity extends AppCompatActivity implements View.OnClickLis
     }
 
     /**
-     * Opens Colours and Shapes when its button is pressed. The first activity button has no launch action yet.
+     * Opens the I5 game associated with the clicked button.
      *
      * @param view clicked activity button
      */

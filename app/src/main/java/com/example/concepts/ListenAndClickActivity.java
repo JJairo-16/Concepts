@@ -38,6 +38,7 @@ public class ListenAndClickActivity extends AppCompatActivity implements  View.O
         ViewGroup row = findViewById(R.id.colors_row);
         for (int index = 0; index < row.getChildCount(); index++) {
             View color = row.findViewById(shuffler.getViewColor().getViewId());
+            // Moving each color to the end in shuffled order produces the final display order.
             row.bringChildToFront(color);
             shuffler.pushView();
         }
@@ -84,6 +85,7 @@ public class ListenAndClickActivity extends AppCompatActivity implements  View.O
             return;
         }
 
+        // Advance before choosing feedback so the final correct answer plays the completion cue.
         shuffler.pushInput();
         if (shuffler.hasMoreColorsToOrder()) player.play(R.raw.ok);
         else player.play(R.raw.good_job);

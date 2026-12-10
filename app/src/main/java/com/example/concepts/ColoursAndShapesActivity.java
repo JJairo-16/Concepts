@@ -48,6 +48,7 @@ public class ColoursAndShapesActivity extends AppCompatActivity {
         TransitionSound.bindMenu(this, savedInstanceState);
 
         ViewGroup board = findViewById(R.id.colours_shapes_root);
+        // Insert the confirmed lines behind the game pieces and draw the live preview above them.
         fixedConnections = new ConnectionView(true);
         board.addView(fixedConnections, board.indexOfChild(findViewById(WORD_IDS[0])),
                 new ConstraintLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -78,6 +79,7 @@ public class ColoursAndShapesActivity extends AppCompatActivity {
             rows[index] = params.topToTop;
         }
 
+        // Move the word views between rows while keeping pair indexes tied to their original colors.
         ColorShuffler shuffler = new ColorShuffler();
         for (int row : rows) {
             View word = words[shuffler.getViewColor().ordinal()];
@@ -186,6 +188,7 @@ public class ColoursAndShapesActivity extends AppCompatActivity {
             if (fixed) {
                 for (int index = 0; index < words.length; index++) {
                     View word = words[index];
+                    // A confirmed match disables its word, so disabled words identify the lines to keep drawing.
                     if (!word.isEnabled()) {
                         View shape = shapes[index];
                         canvas.drawLine(word.getRight(), centerY(word),

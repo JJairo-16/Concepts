@@ -3,9 +3,7 @@ package com.example.concepts;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.DragEvent;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -16,7 +14,7 @@ public class FavoriteColorActivity extends AppCompatActivity implements View.OnD
     private final SoundPlayer player = new SoundPlayer(this);
 
     /**
-     * Loads the game layout, shuffles the colors, and configures drag and RETURN.
+     * Loads the game layout and configures drag and RETURN.
      *
      * @param savedInstanceState state saved by Android, or {@code null} on first creation
      */
@@ -30,50 +28,18 @@ public class FavoriteColorActivity extends AppCompatActivity implements View.OnD
     }
 
     /**
-     * Registers one drag starter for all colors and one drop listener for the box.
+     * Registers a drag starter for each color and a drop listener for the box.
      */
     private void setDragListener() {
-        int touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
-        View.OnTouchListener startDrag = new View.OnTouchListener() {
-            private float downX;
-            private float downY;
-
-            /**
-             * Starts a color drag when the gesture passes the touch threshold.
-             *
-             * @param color color view receiving the touch
-             * @param event current touch event
-             * @return {@code true} because the listener consumes the gesture
-             */
-            @Override
-            public boolean onTouch(View color, MotionEvent event) {
-                switch (event.getActionMasked()) {
-                    case MotionEvent.ACTION_DOWN:
-                        downX = event.getX();
-                        downY = event.getY();
-                        break;
-                    case MotionEvent.ACTION_MOVE:
-                        if (Math.hypot(event.getX() - downX, event.getY() - downY) > touchSlop) {
-                            color.startDragAndDrop(null, new View.DragShadowBuilder(color), color, 0);
-                        }
-                        break;
-                    case MotionEvent.ACTION_UP:
-                        color.performClick();
-                        break;
-                    default:
-                        break;
-                }
-                return true;
-            }
-        };
         int[] colorIds = {
                 R.id.iv_color_red, R.id.iv_color_orange, R.id.iv_color_yellow,
                 R.id.iv_color_green, R.id.iv_color_blue, R.id.iv_color_purple
         };
         for (int colorId : colorIds) {
             View color = findViewById(colorId);
+            // Mark the local drag payload so the box accepts only colors from this activity.
             color.setTag(this);
-            color.setOnTouchListener(startDrag);
+            color.setOnTouchListener(new DragStartTouchListener(color, color));
         }
         findViewById(R.id.iv_box).setOnDragListener(this);
     }

@@ -4,9 +4,7 @@ import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.os.Bundle;
 import android.view.DragEvent;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 
@@ -52,7 +50,8 @@ public class CompleteRainbow extends AppCompatActivity {
         shuffleColorViews();
 
         for (int index = 0; index < CHIP_IDS.length; index++) {
-            bindChipDrag(findViewById(CHIP_IDS[index]), index);
+            View chip = findViewById(CHIP_IDS[index]);
+            chip.setOnTouchListener(new DragStartTouchListener(chip, index));
         }
         findViewById(R.id.rainbow_container).setOnDragListener(this::handleRainbowDrag);
     }
@@ -63,59 +62,12 @@ public class CompleteRainbow extends AppCompatActivity {
     private void shuffleColorViews() {
         ViewGroup row = findViewById(R.id.chips_row);
         while (shuffler.hasMoreColorsToView()) {
+            // The chip, band, and tint arrays follow the declaration order of the game color enum.
             int colorIndex = shuffler.getViewColor().ordinal();
             View chip = row.findViewById(CHIP_IDS[colorIndex]);
             row.bringChildToFront(chip);
             shuffler.pushView();
         }
-    }
-
-    /**
-     * Registers a touch listener that starts a drag once the chip moves past the touch threshold.
-     *
-     * @param chip draggable color view
-     * @param chipIndex index used as the drag payload
-     */
-    private void bindChipDrag(View chip, int chipIndex) {
-        int touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
-        chip.setOnTouchListener(new View.OnTouchListener() {
-            private float downX;
-            private float downY;
-            private boolean dragging;
-
-            /**
-             * Tracks the starting point and starts the drag when movement exceeds the touch threshold.
-             *
-             * @param view chip receiving the gesture
-             * @param event current touch event
-             * @return {@code true} because the listener consumes the gesture
-             */
-            @Override
-            public boolean onTouch(View view, MotionEvent event) {
-                switch (event.getActionMasked()) {
-                    case MotionEvent.ACTION_DOWN:
-                        downX = event.getX();
-                        downY = event.getY();
-                        dragging = false;
-                        break;
-                    case MotionEvent.ACTION_MOVE:
-                        if (!dragging && Math.hypot(event.getX() - downX, event.getY() - downY)
-                                > touchSlop) {
-                            dragging = view.startDragAndDrop(
-                                    null, new View.DragShadowBuilder(view), chipIndex, 0);
-                        }
-                        break;
-                    case MotionEvent.ACTION_UP:
-                        if (!dragging) {
-                            view.performClick();
-                        }
-                        break;
-                    default:
-                        break;
-                }
-                return true;
-            }
-        });
     }
 
     /**
@@ -134,6 +86,7 @@ public class CompleteRainbow extends AppCompatActivity {
                 updatePreview(bandIndex, (int) event.getLocalState());
                 return true;
             case DragEvent.ACTION_DROP:
+                // Clear the temporary tint before committing a drop so it cannot overwrite the final tint.
                 updatePreview(-1, 0);
                 return dropChip(rainbow, event);
             case DragEvent.ACTION_DRAG_EXITED:
@@ -198,11 +151,13 @@ public class CompleteRainbow extends AppCompatActivity {
         if (scale <= 0 || y > centerY) {
             return -1;
         }
+        // Normalize each axis by its ellipse radius so hit testing works on any fitted size.
         double radius = Math.hypot((x - centerX) / (125f * scale), (y - centerY) / (100f * scale));
         double innerRadius = 0.54;
         if (radius < innerRadius || radius > 1) {
             return -1;
         }
+        // Count inward from the outer arc, clamping the exact inner edge to the last band.
         double bandWidth = (1 - innerRadius) / BAND_IDS.length;
         return Math.min(BAND_IDS.length - 1, (int) ((1 - radius) / bandWidth));
     }
@@ -215,6 +170,7 @@ public class CompleteRainbow extends AppCompatActivity {
      */
     private void updatePreview(int bandIndex, int chipIndex) {
         int bandId = bandIndex >= 0 ? BAND_IDS[bandIndex] : View.NO_ID;
+        // Skip placed bands so their permanent tint is never cleared as a preview.
         if (occupiedBandIds.contains(bandId)) {
             bandId = View.NO_ID;
         }

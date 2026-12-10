@@ -41,6 +41,7 @@ public final class SoundPlayer implements DefaultLifecycleObserver {
             return;
         }
 
+        // Release the player from either terminal callback while guarding against callbacks from a replaced player.
         player.setOnCompletionListener(this::releaseIfCurrent);
         player.setOnErrorListener((failedPlayer, what, extra) -> {
             releaseIfCurrent(failedPlayer);

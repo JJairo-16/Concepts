@@ -58,6 +58,7 @@ public final class FindColourSceneView extends AppCompatImageView {
     @Override
     public boolean performClick() {
         boolean handled = super.performClick();
+        // Consume the position once so a later click cannot reuse a previous touch point.
         if (hasClickPosition && sceneClickListener != null) {
             hasClickPosition = false;
             sceneClickListener.onSceneClick(clickX, clickY);
